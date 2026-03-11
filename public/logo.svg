@@ -1,0 +1,35 @@
+<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer circle with gradient fill and border -->
+  <circle cx="48" cy="48" r="46" fill="url(#gradientBg)" stroke="#0F3460" stroke-width="2" />
+
+  <!-- Inner graphic (arrow + dollar sign) -->
+  <g transform="translate(48, 48)">
+    <path
+      d="M -12 8 L 0 -8 L 12 8"
+      stroke="white"
+      stroke-width="3"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text
+      x="0"
+      y="5"
+      text-anchor="middle"
+      font-size="24"
+      font-weight="bold"
+      fill="white"
+      dominant-baseline="middle"
+    >
+      $
+    </text>
+  </g>
+
+  <defs>
+    <linearGradient id="gradientBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F3460" />
+      <stop offset="50%" stop-color="#667eea" />
+      <stop offset="100%" stop-color="#00A8E8" />
+    </linearGradient>
+  </defs>
+</svg>

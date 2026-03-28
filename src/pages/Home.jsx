@@ -1,456 +1,237 @@
-import { Link } from "react-router-dom";
-import Logo from "../components/Logo";
+import React from "react";
 
-function Home() {
+const Home = () => {
+  const featureData = [
+    { icon: "🤝", title: "Smart Matching", text: "AI‑backed matches that cut the noise and surface right-fit deals." },
+    { icon: "📊", title: "Analytics Dashboard", text: "Real-time KPI tracking to evaluate startups with confidence." },
+    { icon: "💬", title: "Real-time Chat", text: "Direct secure chat with investors and founders within the platform." },
+    { icon: "📅", title: "Meeting Scheduling", text: "Automated scheduling, calendar sync, and reminder automation." },
+    { icon: "📁", title: "Pitch Deck Sharing", text: "Secure document exchange and collaborative pitch review." },
+    { icon: "✔️", title: "Verified Profiles", text: "Trustworthy community with verified identity and track record badges." },
+  ];
+
+  const processData = [
+    { step: 1, title: "Create Account", text: "Sign up as founder or investor and complete verification quickly." },
+    { step: 2, title: "Discover Matches", text: "Browse curated opportunities and investor profiles with intelligent filters." },
+    { step: 3, title: "Connect & Meet", text: "Launch conversations, schedule meetings, and close the loop in one place." },
+    { step: 4, title: "Grow Together", text: "Track growth with metrics, milestones, and portfolio performance." },
+  ];
+
+  const testimonials = [
+    { avatar: "🧑‍💼", name: "Aarav Mehta", role: "Founder, NovaTech", quote: "Investora helped us close Series A with high-quality leads in 30 days." },
+    { avatar: "👩‍💼", name: "Neha Singh", role: "VC Partner, GreenRiver", quote: "Verified dealflow and data insights doubled our decision speed." },
+    { avatar: "👨‍💼", name: "Rohan Bhat", role: "Angel Investor", quote: "Smart matching brought high-growth startups to my desk consistently." },
+  ];
+
   return (
-    <div style={{ backgroundColor: "#000000", color: "#ffffff" }}>
-      {/* Hero Section */}
-      <section className="bg-gradient text-black py-5" style={{ background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }}>
-        <div className="container py-5">
-          <div className="row align-items-center">
-            <div className="col-lg-6 mb-4 mb-lg-0">
-              <h1 className="display-4 fw-bold mb-4" style={{ color: "white" }}>
-                Connect Investors with Game-Changing Startups
-              </h1>
-              <p className="lead mb-4" style={{ color: "rgba(255, 255, 255, 0.9)" }}>
-                Investora is the premier platform where innovative startups meet visionary investors. Build the future together.
-              </p>
-              <div className="d-flex gap-3 flex-wrap">
-                <Link to="/login" className="btn btn-outline-light btn-lg">
-                  Login
-                </Link>
-                <Link to="/register" className="btn btn-light btn-lg">
-                  Get Started
-                </Link>
+    <div style={{ backgroundColor: "#000000", color: "#f9fafb" }}>
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-2 border-secondary border-opacity-10">
+        <div className="container">
+          <a className="navbar-brand fw-bold" href="#">Investora</a>
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span className="navbar-toggler-icon" />
+          </button>
+          <div className="collapse navbar-collapse" id="navMenu">
+            <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
+              <li className="nav-item"><a className="nav-link active" aria-current="page" href="#">Home</a></li>
+              <li className="nav-item"><a className="nav-link" href="#startups">Startups</a></li>
+              <li className="nav-item"><a className="nav-link" href="#dashboard">Dashboard</a></li>
+              <li className="nav-item"><a className="nav-link" href="#meetings">Meetings</a></li>
+            </ul>
+            <div className="d-flex gap-2">
+              <a className="btn btn-outline-light btn-sm" href="/login">Login</a>
+              <a className="btn btn-success btn-sm" href="/register">Register</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <header className="py-5" style={{ background: "radial-gradient(circle at top right, #0a2b1f 0%, #000000 55%)" }}>
+        <div className="container">
+          <div className="row align-items-center gy-4">
+            <div className="col-lg-6">
+              <span className="badge bg-success rounded-pill mb-3 text-uppercase">Investor trusted ecosystem</span>
+              <h1 className="display-5 fw-bold">Where Startups Meet <span className="text-success">Smart Investors</span></h1>
+              <p className="lead text-secondary mt-3">A premium platform that bridges founders and capital partners through verified profiles, deal insights, and workflow collaboration.</p>
+              <div className="d-flex gap-2 flex-wrap mt-4">
+                <a className="btn btn-success btn-lg" href="/register">Join as Founder</a>
+                <a className="btn btn-outline-light btn-lg" href="/register">Join as Investor</a>
               </div>
             </div>
             <div className="col-lg-6">
-              <div className="card bg-black bg-opacity-10 border-light">
-                <div className="card-body p-5">
-                  <div className="text-center">
-                    <Logo size="xlarge" showText={false} />
-                    <p className="mt-4 text-white fw-bold" style={{ fontSize: "1.5rem" }}>Investora</p>
-                  </div>
-                </div>
+              <div className="row row-cols-1 row-cols-md-3 g-3 text-center">
+                <div className="col"><div className="card bg-dark border border-secondary p-3 rounded-4 shadow-sm"><h4 className="text-success mb-1">2,080+</h4><small className="text-secondary">Active Startups</small></div></div>
+                <div className="col"><div className="card bg-dark border border-secondary p-3 rounded-4 shadow-sm"><h4 className="text-success mb-1">₹340 Cr</h4><small className="text-secondary">Capital Facilitated</small></div></div>
+                <div className="col"><div className="card bg-dark border border-secondary p-3 rounded-4 shadow-sm"><h4 className="text-success mb-1">1,750+</h4><small className="text-secondary">Verified Investors</small></div></div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </header>
 
-      {/* Features Section */}
-      <section className="py-5" style={{ backgroundColor: "#000000", color: "#ffffff" }}>
+      <section className="py-5" id="features">
         <div className="container">
-          <h2 className="text-center fw-bold mb-5" style={{ color: "#ffffff" }}>Why Choose Investora?</h2>
+          <div className="text-center mb-5">
+            <h2 className="fw-bold">Platform Features</h2>
+            <p className="text-secondary">Comprehensive tools designed for deal execution, growth tracking, and transparent collaboration.</p>
+          </div>
           <div className="row g-4">
-            <div className="col-md-4">
-              <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body text-center">
-                  <div className="mb-3">
-                    <svg width="60" height="60" viewBox="0 0 60 60" className="text-primary">
-                      <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="2" />
-                      <path d="M 30 15 L 38 25 L 50 25 L 40 33 L 43 45 L 30 38 L 17 45 L 20 33 L 10 25 L 22 25 Z" fill="currentColor" />
-                    </svg>
+            {featureData.map((feature, idx) => (
+              <div key={idx} className="col-12 col-md-6 col-xl-4">
+                <div className="card bg-dark border border-secondary border-opacity-20 rounded-4 shadow-sm h-100 hover-translate" style={{ transition: "transform 0.25s" }}>
+                  <div className="card-body">
+                    <div className="fs-2 mb-3 text-center">{feature.icon}</div>
+                    <h5 className="card-title text-white">{feature.title}</h5>
+                    <p className="text-secondary">{feature.text}</p>
                   </div>
-                  <h5 className="card-title fw-bold">Vetted Opportunities</h5>
-                  <p className="card-text text-muted">
-                    Every startup is carefully screened and validated to ensure quality and growth potential.
-                  </p>
                 </div>
               </div>
-            </div>
-            <div className="col-md-4">
-              <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body text-center">
-                  <div className="mb-3">
-                    <svg width="60" height="60" viewBox="0 0 60 60" className="text-success">
-                      <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="2" />
-                      <path d="M 20 30 L 28 38 L 42 20" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                  <h5 className="card-title fw-bold">Transparent Process</h5>
-                  <p className="card-text text-muted">
-                    Clear metrics, real-time updates, and complete visibility into your investment journey.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-4">
-              <div className="card h-100 border-0 shadow-sm">
-                <div className="card-body text-center">
-                  <div className="mb-3">
-                    <svg width="60" height="60" viewBox="0 0 60 60" className="text-info">
-                      <circle cx="30" cy="30" r="28" fill="none" stroke="currentColor" strokeWidth="2" />
-                      <path d="M 15 30 L 25 25 L 30 35 L 35 20 L 45 30" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                  <h5 className="card-title fw-bold">Growth Support</h5>
-                  <p className="card-text text-muted">
-                    Access mentorship, resources, and networking to accelerate success for both parties.
-                  </p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* For Investors Section */}
-      <section className="py-5">
+      <section className="py-5" id="plans">
         <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6 mb-4 mb-lg-0">
-              <div className="card bg-primary bg-opacity-10 border-primary">
+          <div className="row g-4">
+            <div className="col-md-6">
+              <div className="card rounded-4 shadow-lg" style={{ backgroundColor: "#08402b" }}>
                 <div className="card-body p-4">
-                  <h5 className="card-title text-primary fw-bold">For Investors</h5>
-                  <p className="card-text">Discover and invest in high-potential startups with strong teams and innovative ideas.</p>
+                  <h3 className="text-white">For Startups</h3>
+                  <p className="text-secondary">Build your pitch, connect with investors, and grow with verified funding partners.</p>
+                  <ul className="text-white ps-3">
+                    <li>Investor matchmaking by domain</li>
+                    <li>Pitch deck insights & analytics</li>
+                    <li>Funding workflows & status tracking</li>
+                    <li>Dedicated mentorship network</li>
+                  </ul>
+                  <a href="/register" className="btn btn-light mt-3">Get Startup Access</a>
                 </div>
               </div>
             </div>
-            <div className="col-lg-6">
-              <h3 className="fw-bold mb-3">Invest Smart</h3>
-              <ul className="list-unstyled">
-                <li className="mb-3">
-                  <span className="badge bg-primary me-2">✓</span>
-                  Curated startup deals aligned with your investment criteria
-                </li>
-                <li className="mb-3">
-                  <span className="badge bg-primary me-2">✓</span>
-                  Diversify your portfolio with early-stage opportunities
-                </li>
-                <li className="mb-3">
-                  <span className="badge bg-primary me-2">✓</span>
-                  Detailed due diligence and financial projections
-                </li>
-                <li className="mb-3">
-                  <span className="badge bg-primary me-2">✓</span>
-                  Network with other successful investors
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* For Startups Section */}
-      <section className="py-5" style={{ backgroundColor: "#000000", color: "#ffffff" }}>
-        <div className="container">
-          <div className="row align-items-center flex-lg-row-reverse">
-            <div className="col-lg-6 mb-4 mb-lg-0">
-              <div className="card bg-success bg-opacity-10 border-success">
+            <div className="col-md-6">
+              <div className="card rounded-4 shadow-lg bg-dark border border-secondary border-opacity-20">
                 <div className="card-body p-4">
-                  <h5 className="card-title text-success fw-bold">For Startups</h5>
-                  <p className="card-text">Raise capital from investors who believe in your vision and want to support your growth.</p>
+                  <h3 className="text-white">For Investors</h3>
+                  <p className="text-secondary">Discover pre-vetted startups, access deal analytics, and manage portfolio performance.</p>
+                  <ul className="text-white ps-3">
+                    <li>Custom deal feed & filters</li>
+                    <li>Risk-scored startup profiles</li>
+                    <li>Collaboration & term sheet management</li>
+                    <li>Performance benchmarking</li>
+                  </ul>
+                  <a href="/register" className="btn btn-success mt-3">Start Investing</a>
                 </div>
               </div>
             </div>
-            <div className="col-lg-6">
-              <h3 className="fw-bold mb-3">Fuel Your Growth</h3>
-              <ul className="list-unstyled">
-                <li className="mb-3">
-                  <span className="badge bg-success me-2">✓</span>
-                  Access to qualified and engaged investor pool
-                </li>
-                <li className="mb-3">
-                  <span className="badge bg-success me-2">✓</span>
-                  Tools to showcase your vision and business model
-                </li>
-                <li className="mb-3">
-                  <span className="badge bg-success me-2">✓</span>
-                  Strategic guidance from experienced mentors
-                </li>
-                <li className="mb-3">
-                  <span className="badge bg-success me-2">✓</span>
-                  Community of founders and industry experts
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* Statistics Section */}
-      <section className="py-5" style={{ background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }}>
-        <div className="container text-white">
-          <h2 className="text-center fw-bold mb-5">By The Numbers</h2>
-          <div className="row text-center g-4">
-            <div className="col-md-3 col-sm-6">
-              <h2 className="fw-bold mb-2">500+</h2>
-              <p className="mb-0">Startups on Platform</p>
-            </div>
-            <div className="col-md-3 col-sm-6">
-              <h2 className="fw-bold mb-2">2.5K+</h2>
-              <p className="mb-0">Registered Investors</p>
-            </div>
-            <div className="col-md-3 col-sm-6">
-              <h2 className="fw-bold mb-2">$150M+</h2>
-              <p className="mb-0">Capital Deployed</p>
-            </div>
-            <div className="col-md-3 col-sm-6">
-              <h2 className="fw-bold mb-2">85%</h2>
-              <p className="mb-0">Success Rate</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works Section */}
-      <section className="py-5" style={{ backgroundColor: "#000000", color: "#ffffff" }}>
+      <section className="py-5" id="how-it-works">
         <div className="container">
-          <h2 className="text-center fw-bold mb-5" style={{ color: "#ffffff" }}>How It Works</h2>
+          <div className="text-center mb-5">
+            <h2 className="fw-bold">How It Works</h2>
+            <p className="text-secondary">A simple 4-step process built to accelerate funding and strategic growth.</p>
+          </div>
           <div className="row g-4">
-            <div className="col-md-6 col-lg-3">
-              <div className="card border-0 shadow-sm h-100">
-                <div className="card-body text-center">
-                  <div className="badge bg-primary mb-3" style={{ width: "50px", height: "50px", fontSize: "1.5rem" }}>
-                    1
+            {processData.map((item) => (
+              <div key={item.step} className="col-12 col-md-6 col-xl-3">
+                <div className="card bg-dark border border-secondary border-opacity-20 rounded-4 shadow-sm h-100">
+                  <div className="card-body">
+                    <span className="badge bg-success rounded-pill mb-3">{item.step}</span>
+                    <h5 className="text-white">{item.title}</h5>
+                    <p className="text-secondary">{item.text}</p>
                   </div>
-                  <h5 className="card-title fw-bold">Sign Up</h5>
-                  <p className="card-text text-muted">Create your account and complete your profile</p>
                 </div>
               </div>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <div className="card border-0 shadow-sm h-100">
-                <div className="card-body text-center">
-                  <div className="badge bg-primary mb-3" style={{ width: "50px", height: "50px", fontSize: "1.5rem" }}>
-                    2
-                  </div>
-                  <h5 className="card-title fw-bold">Match</h5>
-                  <p className="card-text text-muted">Browse opportunities or get matched</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <div className="card border-0 shadow-sm h-100">
-                <div className="card-body text-center">
-                  <div className="badge bg-primary mb-3" style={{ width: "50px", height: "50px", fontSize: "1.5rem" }}>
-                    3
-                  </div>
-                  <h5 className="card-title fw-bold">Connect</h5>
-                  <p className="card-text text-muted">Take meetings and discuss opportunities</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <div className="card border-0 shadow-sm h-100">
-                <div className="card-body text-center">
-                  <div className="badge bg-primary mb-3" style={{ width: "50px", height: "50px", fontSize: "1.5rem" }}>
-                    4
-                  </div>
-                  <h5 className="card-title fw-bold">Grow</h5>
-                  <p className="card-text text-muted">Close deals and build lasting partnerships</p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-5" style={{ backgroundColor: "#000000", color: "#ffffff" }}>
+      <section className="py-5" id="testimonials">
         <div className="container">
-          <h2 className="text-center fw-bold mb-2" style={{ color: "#ffffff" }}>What Our Community Says</h2>
-          <p className="text-center text-muted mb-5">Real feedback from investors and founders who've transformed their journey with Investora</p>
+          <div className="text-center mb-5">
+            <h2 className="fw-bold">Testimonials</h2>
+            <p className="text-secondary">User insights from founders and investment partners.</p>
+          </div>
           <div className="row g-4">
-            {/* Investor Testimonial 1 */}
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 shadow-sm" style={{ backgroundColor: "#1a1a1a" }}>
-                <div className="card-body">
-                  <div className="mb-3">
-                    <span className="text-warning">★★★★★</span>
-                  </div>
-                  <p className="card-text mb-3" style={{ color: "#e0e0e0" }}>
-                    "Investora helped me discover TechFlow Labs, which has delivered 35% returns in just 18 months. The platform's vetting process is thorough and the support team is exceptional."
-                  </p>
-                  <div className="d-flex align-items-center">
-                    <div className="rounded-circle" style={{ width: "40px", height: "40px", backgroundColor: "#667eea", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold" }}>
-                      RJ
-                    </div>
-                    <div className="ms-3">
-                      <p className="mb-0 fw-bold">Rajesh Joshi</p>
-                      <small className="text-muted">Angel Investor</small>
+            {testimonials.map((item, idx) => (
+              <div key={idx} className="col-12 col-md-4">
+                <div className="card bg-dark border border-secondary border-opacity-20 rounded-4 shadow-sm h-100">
+                  <div className="card-body">
+                    <p className="text-warning mb-2">★★★★★</p>
+                    <p className="text-white fst-italic">"{item.quote}"</p>
+                    <div className="d-flex align-items-center mt-3">
+                      <div className="rounded-circle bg-success d-flex align-items-center justify-content-center text-black" style={{ width: 42, height: 42 }}>{item.avatar}</div>
+                      <div className="ms-3">
+                        <p className="mb-0 fw-semibold text-white">{item.name}</p>
+                        <small className="text-secondary">{item.role}</small>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Founder Testimonial 1 */}
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 shadow-sm" style={{ backgroundColor: "#1a1a1a" }}>
-                <div className="card-body">
-                  <div className="mb-3">
-                    <span className="text-warning">★★★★★</span>
-                  </div>
-                  <p className="card-text mb-3" style={{ color: "#e0e0e0" }}>
-                    "Using Investora, we raised $2M in our Series A within 3 months. The investor network is incredibly qualified and the onboarding process is seamless. Highly recommended!"
-                  </p>
-                  <div className="d-flex align-items-center">
-                    <div className="rounded-circle" style={{ width: "40px", height: "40px", backgroundColor: "#764ba2", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold" }}>
-                      AS
-                    </div>
-                    <div className="ms-3">
-                      <p className="mb-0 fw-bold">Aisha Shah</p>
-                      <small className="text-muted">Founder & CEO, DataViz AI</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Investor Testimonial 2 */}
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 shadow-sm" style={{ backgroundColor: "#1a1a1a" }}>
-                <div className="card-body">
-                  <div className="mb-3">
-                    <span className="text-warning">★★★★★</span>
-                  </div>
-                  <p className="card-text mb-3" style={{ color: "#e0e0e0" }}>
-                    "As someone new to startup investing, Investora provided the perfect launchpad. Their educational resources and transparent deal pipeline made my first investment smooth and confident."
-                  </p>
-                  <div className="d-flex align-items-center">
-                    <div className="rounded-circle" style={{ width: "40px", height: "40px", backgroundColor: "#00A8E8", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold" }}>
-                      MP
-                    </div>
-                    <div className="ms-3">
-                      <p className="mb-0 fw-bold">Michael Park</p>
-                      <small className="text-muted">Corporate Investor</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Founder Testimonial 2 */}
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 shadow-sm" style={{ backgroundColor: "#1a1a1a" }}>
-                <div className="card-body">
-                  <div className="mb-3">
-                    <span className="text-warning">★★★★★</span>
-                  </div>
-                  <p className="card-text mb-3" style={{ color: "#e0e0e0" }}>
-                    "The mentorship network on Investora is invaluable. Beyond capital, we got strategic guidance that helped us scale to 50+ employees. Best platform for early-stage founders."
-                  </p>
-                  <div className="d-flex align-items-center">
-                    <div className="rounded-circle" style={{ width: "40px", height: "40px", backgroundColor: "#667eea", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold" }}>
-                      NK
-                    </div>
-                    <div className="ms-3">
-                      <p className="mb-0 fw-bold">Nikita Kapoor</p>
-                      <small className="text-muted">Co-founder, CloudSync</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Investor Testimonial 3 */}
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 shadow-sm" style={{ backgroundColor: "#1a1a1a" }}>
-                <div className="card-body">
-                  <div className="mb-3">
-                    <span className="text-warning">★★★★★</span>
-                  </div>
-                  <p className="card-text mb-3" style={{ color: "#e0e0e0" }}>
-                    "I've made 8 investments through Investora and 6 have shown exceptional growth. The platform's due diligence reports save hours of research, and the ROI has been impressive."
-                  </p>
-                  <div className="d-flex align-items-center">
-                    <div className="rounded-circle" style={{ width: "40px", height: "40px", backgroundColor: "#764ba2", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold" }}>
-                      PC
-                    </div>
-                    <div className="ms-3">
-                      <p className="mb-0 fw-bold">Priya Chand</p>
-                      <small className="text-muted">Venture Capitalist</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Founder Testimonial 3 */}
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 shadow-sm" style={{ backgroundColor: "#1a1a1a" }}>
-                <div className="card-body">
-                  <div className="mb-3">
-                    <span className="text-warning">★★★★★</span>
-                  </div>
-                  <p className="card-text mb-3" style={{ color: "#e0e0e0" }}>
-                    "Investora connected us with our ideal lead investor within weeks. The platform's interface is intuitive, and the support team helped us present our vision perfectly."
-                  </p>
-                  <div className="d-flex align-items-center">
-                    <div className="rounded-circle" style={{ width: "40px", height: "40px", backgroundColor: "#00A8E8", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold" }}>
-                      AR
-                    </div>
-                    <div className="ms-3">
-                      <p className="mb-0 fw-bold">Arjun Reddy</p>
-                      <small className="text-muted">Founder, GreenTech Solutions</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-5 text-white" style={{ background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" }}>
+      <section className="py-5" style={{ background: "linear-gradient(135deg, #042a1f 0%, #000 100%)" }}>
         <div className="container text-center">
-          <h2 className="fw-bold mb-4">Ready to Start Your Journey?</h2>
-          <p className="lead mb-4">Join hundreds of successful investors and startups on Investora</p>
-          <div className="d-flex gap-3 justify-content-center flex-wrap">
-            <Link to="/register" className="btn btn-light btn-lg">
-              Sign Up as Startup
-            </Link>
-            <Link to="/register" className="btn btn-outline-light btn-lg">
-              Sign Up as Investor
-            </Link>
+          <h2 className="fw-bold text-white">Ready to Build the Future?</h2>
+          <p className="text-secondary">Launch your investment journey with Investora’s secure, verified platform built for scale.</p>
+          <div className="d-flex justify-content-center flex-wrap gap-2 mt-3">
+            <a className="btn btn-success btn-lg" href="/register">Sign Up Now</a>
+            <a className="btn btn-outline-light btn-lg" href="/contact">Schedule Demo</a>
+          </div>
+          <div className="row row-cols-1 row-cols-md-3 g-3 mt-4">
+            {['No credit card required', 'Secure platform', 'Built for growth'].map((item, idx) => (
+              <div key={idx} className="col">
+                <div className="card bg-black border border-secondary border-opacity-15 rounded-4 p-3">
+                  <p className="text-white mb-0">✔ {item}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-dark text-white py-5">
+      <footer className="py-5" style={{ backgroundColor: "#07090A", borderTop: "1px solid rgba(255,255,255,.08)" }}>
         <div className="container">
-          <div className="row mb-4" style={{color: '#ffffff'}}>
-            <div className="col-md-4 mb-3 mb-md-0">
-              <h5 className="fw-bold mb-3">Investora</h5>
-              <p className="text-white">Connecting visionary investors with innovative startups to build the future.</p>
+          <div className="row gy-4">
+            <div className="col-md-4">
+              <h5 className="text-white">Investora</h5>
+              <p className="text-secondary">A premium startup and investor platform built for secure capital growth.</p>
             </div>
-            <div className="col-md-2 mb-3 mb-md-0">
-              <h5 className="fw-bold mb-3">Quick Links</h5>
-              <ul className="list-unstyled">
-                <li><Link to="/" className="text-white text-decoration-none">Home</Link></li>
-                <li><Link to="/login" className="text-white text-decoration-none">🔐 Login</Link></li>
-                <li><Link to="/register" className="text-white text-decoration-none">📝 Register</Link></li>
-              </ul>
-            </div>
-            <div className="col-md-3 mb-3 mb-md-0">
-              <h5 className="fw-bold mb-3">Legal</h5>
-              <ul className="list-unstyled">
-                <li><Link to="/terms" className="text-white text-decoration-none">Terms & Conditions</Link></li>
-                <li><a href="#" className="text-white text-decoration-none">Privacy Policy</a></li>
-                <li><a href="#" className="text-white text-decoration-none">Cookie Policy</a></li>
+            <div className="col-md-2">
+              <h6 className="text-white">Quick Links</h6>
+              <ul className="list-unstyled text-secondary">
+                <li><a className="text-secondary text-decoration-none" href="#">Home</a></li>
+                <li><a className="text-secondary text-decoration-none" href="#startups">Startups</a></li>
+                <li><a className="text-secondary text-decoration-none" href="#dashboard">Dashboard</a></li>
               </ul>
             </div>
             <div className="col-md-3">
-              <h5 className="fw-bold mb-3">Contact</h5>
-              <ul className="list-unstyled" style={{color: '#ffffff'}}>
-                <li>Email: hello@investora.com</li>
-                <li>Phone: 1(800) INVEST-1</li>
-                <li>Address: 123 Innovation St, Tech City</li>
+              <h6 className="text-white">Legal</h6>
+              <ul className="list-unstyled text-secondary">
+                <li><a className="text-secondary text-decoration-none" href="/terms">Terms</a></li>
+                <li><a className="text-secondary text-decoration-none" href="/privacy">Privacy</a></li>
+                <li><a className="text-secondary text-decoration-none" href="#">Security</a></li>
               </ul>
             </div>
+            <div className="col-md-3">
+              <h6 className="text-white">Contact</h6>
+              <p className="text-secondary mb-1">support@investora.com</p>
+              <p className="text-secondary mb-0">+91-98765-43210</p>
+            </div>
           </div>
-          <hr className="bg-secondary" />
-          <div className="text-center" style={{color: '#ffffff'}}>
-            <p className="mb-0">&copy; 2026 Investora. All rights reserved.</p>
-          </div>
+          <p className="text-center text-secondary mt-4 mb-0">© {new Date().getFullYear()} Investora. All rights reserved.</p>
         </div>
       </footer>
     </div>
   );
-}
+};
 
 export default Home;

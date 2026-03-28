@@ -46,10 +46,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   const setAuthData = (userData, tokenData) => {
-    setUser(userData);
+    const normalizedUser = {
+      ...userData,
+      _id: userData._id || userData.id || null,
+      id: userData.id || userData._id || null,
+    };
+
+    setUser(normalizedUser);
     setToken(tokenData);
     localStorage.setItem("token", tokenData);
-    localStorage.setItem("user", JSON.stringify(userData));
+    localStorage.setItem("user", JSON.stringify(normalizedUser));
   };
 
   return (

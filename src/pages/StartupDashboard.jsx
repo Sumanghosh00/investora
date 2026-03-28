@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { createInvestment, listInvestments, updateUserProfile } from "../services/api";
+import { createInvestment, listInvestments, updateUserProfile, getMyMeetings, updateMeetingStatus } from "../services/api";
 import InvestmentCard from "../components/InvestmentCard";
 import Logo from "../components/Logo";
 
@@ -41,13 +41,23 @@ function StartupDashboard() {
   const [success, setSuccess] = useState("");
   const [loadingInvestments, setLoadingInvestments] = useState(true);
 
+  const [meetingRequests, setMeetingRequests] = useState([]);
+  const [loadingMeetings, setLoadingMeetings] = useState(true);
+  const [meetingError, setMeetingError] = useState("");
+  const [meetingActionLoading, setMeetingActionLoading] = useState(null);
+
   useEffect(() => {
     if (!user) {
       navigate("/login");
       return;
     }
+    if (user.role !== "startup") {
+      navigate("/investor");
+      return;
+    }
     loadMyInvestments();
-  }, [user, navigate]);
+    loadMeetingRequests();
+  }, [user, navigate, loadMyInvestments, loadMeetingRequests]);
 
   useEffect(() => {
     if (user) {
@@ -65,16 +75,50 @@ function StartupDashboard() {
     }
   }, [user]);
 
-  const loadMyInvestments = async () => {
+  const loadMyInvestments = useCallback(async () => {
     try {
+      setLoadingInvestments(true);
       const data = await listInvestments();
+      // Normalize user ID where the property can be id or _id
+      const userId = user?._id || user?.id;
       // Filter investments created by this user
-      const userInvestments = data.filter((inv) => inv.creator._id === user._id);
+      const userInvestments = data.filter((inv) => {
+        const creatorId = inv.creator?._id || inv.creator?.id;
+        return creatorId === userId;
+      });
       setMyInvestments(userInvestments);
     } catch (err) {
-      console.error("Failed to load investments");
+      console.error("Failed to load investments", err);
+      setError("Failed to load your investments. Please try again.");
     } finally {
       setLoadingInvestments(false);
+    }
+  }, [user?.id, user?._id]);
+
+  const loadMeetingRequests = useCallback(async () => {
+    setLoadingMeetings(true);
+    setMeetingError("");
+    try {
+      const data = await getMyMeetings();
+      setMeetingRequests(data);
+    } catch (err) {
+      setMeetingError(err.message || "Failed to load meeting requests");
+    } finally {
+      setLoadingMeetings(false);
+    }
+  }, [getMyMeetings]);
+
+  const handleMeetingAction = async (meetingId, newStatus) => {
+    try {
+      setMeetingActionLoading(meetingId);
+      await updateMeetingStatus(meetingId, newStatus);
+      setMeetingRequests((current) =>
+        current.map((m) => (m.id === meetingId ? { ...m, status: newStatus } : m))
+      );
+    } catch (err) {
+      setMeetingError(err.message || "Failed to update meeting status");
+    } finally {
+      setMeetingActionLoading(null);
     }
   };
 
@@ -169,6 +213,19 @@ function StartupDashboard() {
     logout();
     navigate("/login");
   };
+
+  if (loadingInvestments && loadingMeetings) {
+    return (
+      <div className="min-vh-100 d-flex align-items-center justify-content-center" style={{ backgroundColor: "#000000" }}>
+        <div className="text-center text-white">
+          <div className="spinner-border text-success" role="status" style={{ width: "3rem", height: "3rem" }}>
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="mt-3">Loading your dashboard...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-vh-100" style={{ backgroundColor: "#000000" }}>
@@ -446,6 +503,88 @@ function StartupDashboard() {
                   )}
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+
+        {/* Incoming Meeting Requests */}
+        <div className="row mb-5">
+          <div className="col-12">
+            <div className="card shadow-sm" style={{ border: "none", borderRadius: "1.5rem" }}>
+              <div className="card-header" style={{ background: "linear-gradient(135deg, #48bb78 0%, #38a169 100%)", color: "white", borderRadius: "1.5rem 1.5rem 0 0" }}>
+                <div className="d-flex justify-content-between align-items-center">
+                  <h5 className="mb-0 d-flex align-items-center gap-2">
+                    <span>📅</span> Meeting Requests
+                  </h5>
+                  <button className="btn btn-sm btn-light" onClick={() => navigate("/incoming-meetings")}>View All</button>
+                </div>
+              </div>
+              <div className="card-body p-4">
+                {meetingError && (
+                  <div className="alert alert-danger" role="alert">
+                    ⚠️ {meetingError}
+                  </div>
+                )}
+                {loadingMeetings ? (
+                  <div className="text-center py-4">
+                    <div className="spinner-border text-primary" role="status">
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                    <p className="mt-3 text-muted">Loading meeting requests...</p>
+                  </div>
+                ) : meetingRequests.length === 0 ? (
+                  <div className="text-center py-4">
+                    <div style={{ fontSize: "2.5rem" }}>📭</div>
+                    <p className="text-muted">No meeting requests yet. Investors will request meetings from the deal profile.</p>
+                  </div>
+                ) : (
+                  <div className="row g-3">
+                    {meetingRequests.slice(0, 3).map((meeting) => (
+                      <div key={meeting.id} className="col-md-6">
+                        <div className="border rounded p-3" style={{ borderColor: "rgba(0,0,0,0.1)" }}>
+                          <div className="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                              <div className="fw-bold">{meeting.title || "Meeting Request"}</div>
+                              <div className="text-muted small">From: {meeting.investorName || "Investor"}</div>
+                            </div>
+                            <span className={`badge ${meeting.status === "approved" ? "bg-success" : meeting.status === "rejected" ? "bg-danger" : "bg-secondary"}`}>
+                              {meeting.status}
+                            </span>
+                          </div>
+                          <div className="text-muted" style={{ fontSize: "0.85rem" }}>
+                            {meeting.date} • {meeting.time}
+                          </div>
+                          <div className="mt-2 d-flex gap-2">
+                            {meeting.status === "pending" && (
+                              <>
+                                <button
+                                  className="btn btn-sm btn-success"
+                                  onClick={() => handleMeetingAction(meeting.id, "approved")}
+                                  disabled={meetingActionLoading === meeting.id}
+                                >
+                                  Approve
+                                </button>
+                                <button
+                                  className="btn btn-sm btn-danger"
+                                  onClick={() => handleMeetingAction(meeting.id, "rejected")}
+                                  disabled={meetingActionLoading === meeting.id}
+                                >
+                                  Reject
+                                </button>
+                              </>
+                            )}
+                            {meeting.status !== "pending" && (
+                              <span className="text-muted" style={{ fontSize: "0.8rem" }}>
+                                Last updated: {new Date(meeting.createdAt).toLocaleString()}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

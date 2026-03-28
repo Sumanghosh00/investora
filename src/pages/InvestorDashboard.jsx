@@ -4,6 +4,9 @@ import { useAuth } from "../context/AuthContext";
 import { listInvestments } from "../services/api";
 import InvestmentCard from "../components/InvestmentCard";
 import Logo from "../components/Logo";
+import NotificationBell from "../components/NotificationBell";
+import RecommendedStartups from "../components/RecommendedStartups";
+import AnalyticsDashboard from "../components/AnalyticsDashboard";
 
 function InvestorDashboard() {
   const { user, logout, loading: authLoading } = useAuth();
@@ -18,6 +21,10 @@ function InvestorDashboard() {
   useEffect(() => {
     if (!authLoading && !user) {
       navigate("/login");
+      return;
+    }
+    if (user && user.role !== "investor") {
+      navigate("/startup");
       return;
     }
     if (user) {
@@ -111,7 +118,8 @@ function InvestorDashboard() {
                 </div>
               </div>
             </div>
-            <div className="text-end">
+            <div className="text-end d-flex gap-3 align-items-start">
+              <NotificationBell />
               <button className="btn btn-light" onClick={handleLogout}>
                 Logout
               </button>
@@ -121,6 +129,27 @@ function InvestorDashboard() {
       </div>
 
       <div className="container py-5">
+        {/* Analytics Dashboard */}
+        <div className="mb-5">
+          <div className="d-flex justify-content-between align-items-center mb-3">
+            <h3 className="mb-0 fw-bold text-white">📊 Portfolio Overview</h3>
+            {user && user.role === "investor" && (
+              <button
+                className="btn btn-success px-4 py-2 fw-semibold border-0"
+                onClick={() => navigate("/portfolio-analytics")}
+                style={{ backgroundColor: "#10b981", color: "white" }}
+              >
+                View Detailed Analytics →
+              </button>
+            )}
+          </div>
+          <AnalyticsDashboard />
+        </div>
+
+        {/* Recommended Startups */}
+        <div className="mb-5">
+          <RecommendedStartups investorId={user._id || user.id} />
+        </div>
         {error && (
           <div className="alert alert-danger alert-dismissible fade show mb-4" role="alert">
             ⚠️ {error}

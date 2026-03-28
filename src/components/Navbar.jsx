@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Logo from "./Logo";
+import NotificationBell from "./NotificationBell";
 import { useState } from "react";
 
 function Navbar() {
@@ -50,6 +51,20 @@ function Navbar() {
                 Calculator
               </Link>
             </li>
+            {user && user.role === "investor" && (
+              <li className="nav-item">
+                <Link to="/schedule-meeting" className={isActive("/schedule-meeting")}>
+                  📅 Schedule Meeting
+                </Link>
+              </li>
+            )}
+            {user && user.role === "startup" && (
+              <li className="nav-item">
+                <Link to="/incoming-meetings" className={isActive("/incoming-meetings")}>
+                  📥 Meeting Requests
+                </Link>
+              </li>
+            )}
             {user && user.role === "startup" && (
               <li className="nav-item">
                 <Link to="/chat" className={isActive("/chat")}>Chat</Link>
@@ -76,6 +91,9 @@ function Navbar() {
               <ul className="dropdown-menu dropdown-menu-end" aria-labelledby="moreDropdown">
                 <li><Link className="dropdown-item" to="/profile">✏️ Edit Profile</Link></li>
                 <li><Link className="dropdown-item" to="/settings">⚙️ Settings</Link></li>
+                {user && user.role === "investor" && (
+                  <li><Link className="dropdown-item" to="/portfolio-analytics">📊 Portfolio Analytics</Link></li>
+                )}
                 <li><hr className="dropdown-divider" /></li>
                 <li>
                   <span className="dropdown-header">🎨 Theme</span>
@@ -123,6 +141,9 @@ function Navbar() {
             
             {user ? (
               <>
+                <li className="nav-item me-2">
+                  <NotificationBell />
+                </li>
                 <li className="nav-item dropdown me-3">
                   <a
                     className="nav-link dropdown-toggle"

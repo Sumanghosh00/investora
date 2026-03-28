@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { getInvestmentById, investInProject } from "../services/api";
+import { getInvestmentById, investInProject, scheduleMeeting } from "../services/api";
 
 function InvestmentDetail() {
   const { id } = useParams();
@@ -12,6 +12,19 @@ function InvestmentDetail() {
   const [error, setError] = useState("");
   const [investmentAmount, setInvestmentAmount] = useState("");
   const [investing, setInvesting] = useState(false);
+
+  const [showMeetingModal, setShowMeetingModal] = useState(false);
+  const [meetingData, setMeetingData] = useState({
+    title: "",
+    date: "",
+    time: "",
+    mode: "online",
+    linkOrLocation: "",
+    agenda: "",
+  });
+  const [meetingSubmitting, setMeetingSubmitting] = useState(false);
+  const [meetingSuccess, setMeetingSuccess] = useState("");
+  const [meetingError, setMeetingError] = useState("");
 
   useEffect(() => {
     loadInvestment();
@@ -45,6 +58,61 @@ function InvestmentDetail() {
       setError(err.message || "Failed to invest");
     } finally {
       setInvesting(false);
+    }
+  };
+
+  const resetMeetingForm = () => {
+    setMeetingData({
+      title: "",
+      date: "",
+      time: "",
+      mode: "online",
+      linkOrLocation: "",
+      agenda: "",
+    });
+    setMeetingError("");
+    setMeetingSuccess("");
+  };
+
+  const handleMeetingSubmit = async () => {
+    if (!user) {
+      setMeetingError("You must be logged in to request a meeting.");
+      return;
+    }
+
+    if (!meetingData.title || !meetingData.date || !meetingData.time) {
+      setMeetingError("Please fill in all required fields.");
+      return;
+    }
+
+    if (!meetingData.linkOrLocation) {
+      setMeetingError("Please provide a meeting link (online) or location (offline).");
+      return;
+    }
+
+    setMeetingSubmitting(true);
+    try {
+      await scheduleMeeting({
+        title: meetingData.title,
+        investorId: user._id,
+        investorName: user.name,
+        startupId: investment.creator._id,
+        startupName: investment.creator.name,
+        date: meetingData.date,
+        time: meetingData.time,
+        mode: meetingData.mode,
+        meetingLink: meetingData.mode === "online" ? meetingData.linkOrLocation : "",
+        location: meetingData.mode === "offline" ? meetingData.linkOrLocation : "",
+        agenda: meetingData.agenda,
+      });
+
+      setMeetingSuccess("✅ Meeting request sent! The startup owner will review your request.");
+      resetMeetingForm();
+      setShowMeetingModal(false);
+    } catch (err) {
+      setMeetingError(err.message || "Failed to send meeting request.");
+    } finally {
+      setMeetingSubmitting(false);
     }
   };
 
@@ -421,6 +489,19 @@ function InvestmentDetail() {
                         "🎯 Invest Now"
                       )}
                     </button>
+
+                    {user?.role === "investor" && !isCreator && (
+                      <button
+                        className="btn btn-outline-secondary w-100 mt-3"
+                        onClick={() => {
+                          resetMeetingForm();
+                          setShowMeetingModal(true);
+                        }}
+                        disabled={meetingSubmitting}
+                      >
+                        📅 Schedule Meeting
+                      </button>
+                    )}
                   </>
                 )}
 
@@ -475,6 +556,137 @@ function InvestmentDetail() {
           </div>
         </div>
       </div>
+
+      {showMeetingModal && (
+        <div className="position-fixed top-0 start-0 w-100 h-100" style={{ backgroundColor: "rgba(0,0,0,0.6)", zIndex: 1050 }}>
+          <div className="d-flex justify-content-center align-items-center h-100">
+            <div className="bg-white rounded shadow" style={{ width: "90%", maxWidth: "550px" }}>
+              <div className="p-4">
+                <div className="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h5 className="mb-1">📅 Schedule a Meeting</h5>
+                    <p className="text-muted mb-0" style={{ fontSize: "0.9rem" }}>
+                      Request a meeting with {investment.creator.name}.
+                    </p>
+                  </div>
+                  <button
+                    className="btn btn-sm btn-outline-secondary"
+                    onClick={() => setShowMeetingModal(false)}
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {meetingError && (
+                  <div className="alert alert-danger" role="alert">
+                    ⚠️ {meetingError}
+                  </div>
+                )}
+                {meetingSuccess && (
+                  <div className="alert alert-success" role="alert">
+                    {meetingSuccess}
+                  </div>
+                )}
+
+                <div className="mb-3">
+                  <label className="form-label fw-bold">Meeting Title</label>
+                  <input
+                    className="form-control"
+                    value={meetingData.title}
+                    onChange={(e) => setMeetingData((prev) => ({ ...prev, title: e.target.value }))}
+                    placeholder="e.g., Intro call to discuss growth strategy"
+                  />
+                </div>
+
+                <div className="row g-3 mb-3">
+                  <div className="col-md-6">
+                    <label className="form-label fw-bold">Date</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={meetingData.date}
+                      onChange={(e) => setMeetingData((prev) => ({ ...prev, date: e.target.value }))}
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <label className="form-label fw-bold">Time</label>
+                    <input
+                      type="time"
+                      className="form-control"
+                      value={meetingData.time}
+                      onChange={(e) => setMeetingData((prev) => ({ ...prev, time: e.target.value }))}
+                    />
+                  </div>
+                </div>
+
+                <div className="mb-3">
+                  <label className="form-label fw-bold">Mode</label>
+                  <select
+                    className="form-select"
+                    value={meetingData.mode}
+                    onChange={(e) => setMeetingData((prev) => ({ ...prev, mode: e.target.value }))}
+                  >
+                    <option value="online">Online</option>
+                    <option value="offline">Offline</option>
+                  </select>
+                </div>
+
+                <div className="mb-3">
+                  <label className="form-label fw-bold">
+                    {meetingData.mode === "online" ? "Meeting Link" : "Location"}
+                  </label>
+                  <input
+                    className="form-control"
+                    value={meetingData.linkOrLocation}
+                    onChange={(e) => setMeetingData((prev) => ({ ...prev, linkOrLocation: e.target.value }))}
+                    placeholder={
+                      meetingData.mode === "online"
+                        ? "https://zoom.us/j/123456789"
+                        : "e.g., 123 Main St, New York, NY"
+                    }
+                  />
+                </div>
+
+                <div className="mb-4">
+                  <label className="form-label fw-bold">Agenda / Notes</label>
+                  <textarea
+                    className="form-control"
+                    rows={4}
+                    value={meetingData.agenda}
+                    onChange={(e) => setMeetingData((prev) => ({ ...prev, agenda: e.target.value }))}
+                    placeholder="Add a short agenda or topics you want to cover"
+                  />
+                </div>
+
+                <div className="d-flex justify-content-between">
+                  <button
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowMeetingModal(false)}
+                    disabled={meetingSubmitting}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className="btn btn-primary"
+                    onClick={handleMeetingSubmit}
+                    disabled={meetingSubmitting}
+                  >
+                    {meetingSubmitting ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        Sending...
+                      </>
+                    ) : (
+                      "Send Request"
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
